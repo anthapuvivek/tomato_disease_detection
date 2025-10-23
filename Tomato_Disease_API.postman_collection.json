@@ -1,0 +1,142 @@
+{
+  "info": {
+    "name": "Tomato Disease Detection API",
+    "description": "API collection for testing tomato disease detection endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test Disease (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"disease\": \"Early Blight\",\n  \"soilType\": \"loamy\",\n  \"growthStage\": \"vegetative\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/test-disease",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "test-disease"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Test Upload (Form Data)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "soilType",
+              "value": "loamy",
+              "type": "text"
+            },
+            {
+              "key": "growthStage",
+              "value": "vegetative",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/test-upload",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "test-upload"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Main Upload (Form Data)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": []
+            },
+            {
+              "key": "soilType",
+              "value": "loamy",
+              "type": "text"
+            },
+            {
+              "key": "growthStage",
+              "value": "vegetative",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/upload",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "upload"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello! What diseases can you help me with?\",\n  \"context\": {\n    \"currentPage\": \"/upload\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/chat",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "chat"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

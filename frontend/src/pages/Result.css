@@ -1,0 +1,289 @@
+.result-page {
+  min-height: 100vh;
+  padding: 2rem 0;
+  background: var(--light-gray);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--primary-green);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  color: var(--secondary-green);
+  transform: translateX(-5px);
+}
+
+.result-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.result-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.detection-result {
+  margin-bottom: 3rem;
+}
+
+.result-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.disease-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.disease-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.disease-name {
+  font-size: 2rem;
+  color: var(--primary-green);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.severity-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.confidence-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.confidence-label {
+  font-weight: 500;
+  color: var(--neutral-gray);
+}
+
+.confidence-track {
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.result-image {
+  text-align: center;
+}
+
+.result-image img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Recommendations Section */
+.recommendations-section {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary-green);
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--neutral-gray);
+}
+
+.loading-state p {
+  margin-top: 1rem;
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.recommendation-card {
+  border: 2px solid var(--light-green);
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: rgba(127, 176, 105, 0.05);
+  transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+  border-color: var(--primary-green);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.rec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.rec-name {
+  color: var(--primary-green);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.rec-type {
+  background: var(--light-green);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.rec-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.rec-details > div {
+  color: var(--neutral-gray);
+  line-height: 1.5;
+}
+
+.rec-details strong {
+  color: var(--primary-green);
+}
+
+.rec-benefits {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(127, 176, 105, 0.3);
+  color: var(--neutral-gray);
+  line-height: 1.5;
+}
+
+.rec-benefits strong {
+  color: var(--primary-green);
+}
+
+.no-recommendations {
+  text-align: center;
+  padding: 3rem;
+  color: var(--neutral-gray);
+}
+
+.no-recommendations p {
+  margin: 1rem 0;
+}
+
+/* Error State */
+.error-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.error-state h2 {
+  color: var(--primary-green);
+  margin-bottom: 1rem;
+}
+
+.error-state p {
+  color: var(--neutral-gray);
+  margin-bottom: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .result-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .result-actions {
+    justify-content: center;
+  }
+  
+  .result-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+  
+  .disease-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .disease-name {
+    font-size: 1.5rem;
+  }
+  
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .rec-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .rec-type {
+    align-self: flex-start;
+  }
+}
